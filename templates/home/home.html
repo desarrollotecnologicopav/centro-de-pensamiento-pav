@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            /* font-family: 'PT-','Segoe UI', Tahoma, Geneva, Verdana, sans-serif; */
+            font-family:'Montserrat','PT Sans',sans-serif;
+            font-size:1rem;
+            line-height:1.6;
+            font-size:106.25%;
+            color:black;
+        }
+
+        :root {
+            --bs-green: #28a745;
+            --color-primario: #28a745;
+        }
+
+        .image-wrapper {
+            position: absolute !important;
+            color: transparent;
+            top: 40%; 
+            left: 30%;
+            z-index: -1;
+        }
+
+        /* CONTENEDOR - 100% pantalla */
+        .video-wrapper {
+            position: absolute;
+            top: 0; 
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            z-index: -2;
+            background: #000;
+        }
+
+        /* IFRAME - Estrategia "cover" para desktop */
+        .video-wrapper iframe {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+            /* Tamaño base: más grande que la pantalla */
+            width: 120vw;
+            height: 120vh;
+
+            /* Forzar mínimos para cubrir todo */
+            min-width: 100%;
+            min-height: 100%;
+        }
+
+        /* Para pantallas ULTRA-WIDE (21:9) */
+        @media (min-aspect-ratio: 21/9) {
+            .video-wrapper iframe {
+                width: 100vw;
+                height: 42.85vw;
+                /* 100vw * 9/21 */
+                min-height: 100vh;
+            }
+        }
+
+        /* Para pantallas CUADRADAS o verticales */
+        @media (max-aspect-ratio: 16/9) {
+            .video-wrapper iframe {
+                width: 177.78vh;
+                /* 100vh * 16/9 */
+                height: 100vh;
+                min-width: 100vw;
+            }
+        }
+
+        /* CONTENIDO SCROLL */
+        .content {
+            position: relative;
+            z-index: 1;
+            margin-top: 105vh;
+            background: white;
+            min-height: 100vh;
+            padding: 60px;
+        }
+
+        .content-img {
+            position: relative;
+            z-index: 1;
+            background: white;
+        }
+
+        .content-card {
+            position: relative;
+            z-index: 1;
+        }
+
+
+        .logo {
+            max-width: 230px;
+            width: 250px;
+            height: 83px;
+            vertical-align: middle;
+        }
+        
+        a {
+        color: var(--color-primario) !important;
+        }
+        a:link {
+            color: white !important;
+        }
+        /* a:visited {
+            color: purple !important;
+        }
+        a:checked {
+            color: red !important;
+        } */
+
+        a:hover {
+            color: rgb(144, 242, 144) !important;
+          /* font-size: 15px; */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="video-wrapper">
+        <iframe class="background-iframe" frameborder="0" allowfullscreen
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" title="VIDEO CENTRO DE PENSAMIENTO"
+            src="https://www.youtube.com/embed/uL0SqJPOmcA?autoplay=1&mute=1&loop=1&playlist=uL0SqJPOmcA&controls=0&rel=0&playsinline=1&cc_load_policy=0&enablejsapi=1&origin=https%3A%2F%2Fcentrodepensamientoverde.org&widgetid=1"></iframe>
+    </div>
+
+    <div class="image-wrapper">
+    <img src="{% static '/home/img/logos2-03-15.png' %}" class="img-fluid rounded w-50" alt="...">
+    </div>
+
+
+    <!-- <nav class="navbar navbar-expand-lg bg-body-tertiary"> -->
+
+    <div class="container-fluid" style="backdrop-filter: blur(14px);">
+        <header class="d-flex flex-wrap justify-content-center py-5 px-5 mb-4 border-bottom">
+            <a href="/"
+                class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none">
+                <img src="{% static '/home/img/cropped-Logo_Principal.png' %}" class="logo" >
+            </a>
+            <ul class="nav col-12 col-md-auto mb-2 justify-content-center mb-md-0">
+                <li><a href="#" class="nav-link px-2 link-secondary">Inicio</a></li>
+                <li><a href="#" class="nav-link px-2">Quiénes somos</a></li>
+                <li><a href="#" class="nav-link px-2">Ejes temáticos</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Foros</a>
+                    <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">Colombia en un futuro</a></li>
+                    <!-- <li><a class="dropdown-item" href="#">Another action</a></li> -->
+                    <!-- <li><a class="dropdown-item" href="#">Something else here</a></li> -->
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="#">Política Internacional Colombiana</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" class="nav-link px-2">Congreso</a></li>
+                <li><a href="#" class="nav-link px-2">Contacto</a></li>
+                <li><a href="#" class="nav-link px-2">Opinión</a></li>
+            </ul>
+        </header>
+    </div>
+    <!-- </nav> -->
+    
+
+    <!-- <div class="container"> -->
+
+
+        <!-- <main class="content">Contenido principal aquí, Lorem ipsum dolor sit amet consectetur adipisicing elit.
+            Similique inventore repellat earum! A voluptatibus, est laudantium iure hic ea nostrum ut reiciendis
+            consectetur itaque, inventore exercitationem delectus ullam quisquam dolore., Lorem ipsum dolor sit amet
+            consectetur adipisicing elit. Blanditiis doloribus totam maiores reiciendis tempora quis commodi, a sunt
+            libero placeat facere, ullam natus aspernatur delectus veniam eaque. Quos, architecto eos.</main> -->
+    <!-- </div> -->
+
+
+
+
+    <div class="content">
+        <h1 class="text-center">&Uacute;ltimos art&iacute;culos </h1>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Vitae odio modi eveniet sit unde minus excepturi,
+            tempora magni blanditiis placeat animi praesentium magnam eaque. Iste sequi at cupiditate facilis
+            asperiores?</p>
+    </div>
+
+    <div class="position-relative">
+        <div class="position-absolute " style="top: 35%; left: 64%;">
+             <button type="button" class="btn btn-primary  text-bg-success p-3 text-uppercase">
+            Haz clic aquí 
+            </button>
+        </div>
+
+        <!-- <a href="#"> -->
+             <img src="{% static '/home/img/centro-de-Pensamiento-voluntario.png' %}" class="img-fluid" alt="...">  
+        <!-- </a> -->
+    </div>
+
+    <!-- ejes tematicos -->
+
+
+    
+    <div class="position-relative bg-secondary-subtle" style="min-height: 48rem;">
+        <h1 class="text text-center text-capitalize" style="margin-top: 8rem;margin-bottom: 7rem;padding-top: 10rem;">
+             Ejes Temáticos
+        </h1>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col mb-3">
+                    <div class="card" style="width: 18rem;">
+                        <a href="#" class="text-decoration-none">
+                            <img src="{% static '/home/img/medio_ambiente.png' %}" class="card-img-top w-50" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title text-dark">Medio Ambiente</h5>
+                                <p class="card-text">Espacio para difundir información respectiva.</p>
+                                <!-- <a href="#" class="btn btn-success">Ir</a> -->
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col mb-3">
+                    <div class="card" style="width: 18rem;">
+                        <a href="#" class="text-decoration-none">
+                            <img src="{% static '/home/img/animalismo.png' %}" class="card-img-top w-50" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title text-dark">Animalismo</h5>
+                                <p class="card-text">Espacio para difundir información respectiva.</p>
+                                <!-- <a href="#" class="btn btn-success">Ir</a> -->
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col mb-3">
+                    <div class="card" style="width: 18rem;">
+                        <a href="#" class="text-decoration-none">
+                            <img src="{% static '/home/img/lucha_contra_corrucion.png' %}" class="card-img-top w-50" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title text-dark">Lucha contra la corrupción</h5>
+                                <p class="card-text">Espacio para difundir información respectiva.</p>
+                                <!-- <a href="#" class="btn btn-success">Ir</a> -->
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col mb-3">
+                    <div class="card" style="width: 18rem;">
+                        <a href="#" class="text-decoration-none">
+                            <img src="{% static '/home/img/poblacion_ciudadania.png' %}" class="card-img-top w-50" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title text-dark">Población y ciudadanía</h5>
+                                <p class="card-text">Espacio para difundir información respectiva.</p>
+                                <!-- <a href="#" class="btn btn-success">Ir</a> -->
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="position-absolute top-100 start-50 translate-middle">            
+            <p><a class="btn btn-secondary" href="#">Todos los ejes temáticos  »</a></p>
+        </div>
+    </div>
+
+     <div class="position-relative">
+        
+     </div>
+
+
+     <div class="content-img bg-white">
+      
+        <!-- <img src="/img/fondo_sidebar1.png" class="img-fluid" alt="..."> -->
+         <!-- <a href="">
+
+             <img src="/img/centro-de-Pensamiento-voluntario.png" class="img-fluid" alt="...">  
+        </a> -->
+        
+    </div>
+
+
+
+    <!-- FOOTER -->
+    <div class="content bg-light">
+        <footer class="py-5">
+            <div class="row">
+                <div class="col-6 col-md-2 mb-3">
+                    <h5>Section</h5>
+                    <ul class="nav flex-column">
+                        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Home</a></li>
+                        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Features</a></li>
+                        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Pricing</a></li>
+                        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">FAQs</a></li>
+                        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">About</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-2 mb-3">
+                    <h5>Section</h5>
+                    <ul class="nav flex-column">
+                        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Home</a></li>
+                        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Features</a></li>
+                        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Pricing</a></li>
+                        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">FAQs</a></li>
+                        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">About</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-2 mb-3">
+                    <h5>Section</h5>
+                    <ul class="nav flex-column">
+                        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Home</a></li>
+                        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Features</a></li>
+                        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Pricing</a></li>
+                        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">FAQs</a></li>
+                        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">About</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-5 offset-md-1 mb-3">
+                    <form>
+                        <h5>Subscribe to our newsletter</h5>
+                        <p>Monthly digest of what's new and exciting from us.</p>
+                        <div class="d-flex flex-column flex-sm-row w-100 gap-2"> <label for="newsletter1"
+                                class="visually-hidden">Email address</label> <input id="newsletter1" type="email"
+                                class="form-control" placeholder="Email address"> <button class="btn btn-primary"
+                                type="button">Subscribe</button> </div>
+                    </form>
+                </div>
+            </div>
+            <div class="d-flex flex-column flex-sm-row justify-content-between py-4 my-4 border-top">
+                <p>© 2025 Company, Inc. All rights reserved.</p>
+                <ul class="list-unstyled d-flex">
+                    <li class="ms-3"><a class="link-body-emphasis" href="#" aria-label="Instagram"><svg class="bi"
+                                width="24" height="24">
+                                <use xlink:href="#instagram"></use>
+                            </svg></a></li>
+                    <li class="ms-3"><a class="link-body-emphasis" href="#" aria-label="Facebook"><svg class="bi" width="24"
+                                height="24" aria-hidden="true">
+                                <use xlink:href="#facebook"></use>
+                            </svg></a></li>
+                </ul>
+            </div>
+        </footer>
+    </div>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+</body>
+
+</html>
